@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.16.0] - 2026-11-30
 
 - Rename `ZeroExclude` to `ZeroExcludeColumns` in model attributes and imports
   before regenerating contracts or syncing the publication. The old name no longer excludes columns.
@@ -17,6 +17,13 @@
   Applications own any quota on the number of effective grants.
 - React query results no longer expose `render()` or the `RenderHandlers` type.
   Switch on `query.status` and read `query.data` and `query.error` directly.
+- Laravel ULID keys are supported in permission projections and prepared mutations.
+- The Todos demo now uses the Vite core required by Vite+ 1.8.0. CI builds the
+  demo with the same command used during setup.
+
+Upgrade the PHP, client, and optional table packages together to **0.16.0**.
+Regenerate and deploy the PHP and TypeScript contracts together. The Zero client
+and cache remain pinned to **1.11.4**.
 
 ## [0.15.0] - 2026-11-23
 
@@ -286,6 +293,7 @@ Deploy generated PHP and TypeScript contracts together. Supported targets are PH
 8.3+, Laravel 12/13, PostgreSQL 15+, and React 18/19. Automatic live pages require
 Inertia Laravel 3 and `@inertiajs/react` ^3.8.0.
 
+[0.16.0]: https://github.com/nickwelsh/zero-for-laravel-monorepo/releases/tag/v0.16.0
 [0.15.0]: https://github.com/nickwelsh/zero-for-laravel-monorepo/releases/tag/v0.15.0
 [0.14.0]: https://github.com/nickwelsh/zero-for-laravel-monorepo/releases/tag/v0.14.0
 [0.13.0]: https://github.com/nickwelsh/zero-for-laravel-monorepo/releases/tag/v0.13.0

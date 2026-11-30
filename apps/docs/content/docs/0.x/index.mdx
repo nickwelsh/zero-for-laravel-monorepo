@@ -12,11 +12,11 @@ Laravel authenticates reads and authorizes writes. Zero owns replication, local
 subscriptions, optimistic replay, and reconciliation. One resolved model contract
 controls queries, mutation inputs, and the PostgreSQL publication's columns.
 
-The latest release is **v0.15.0**, with **Zero 1.11.4**, **Laravel 12 or 13**,
-and **PHP 8.3+**. New in this release:
-guided Laravel setup, automatic dev runner registration, and table filters and
-display columns for related records. Use matching PHP and client packages and
-regenerate and deploy their contracts together.
+The latest release is **v0.16.0**, with **Zero 1.11.4**, **Laravel 12 or 13**,
+and **PHP 8.3+**. Mutations honor Eloquent's guarded attributes, live reads honor
+default eager loads, and permissions and prepared mutations support Laravel ULIDs.
+Read the [upgrade notes](https://github.com/nickwelsh/zero-for-laravel-monorepo/releases/tag/v0.16.0)
+before deploying matching PHP and client contracts.
 
 ## Start building
 
