@@ -46,7 +46,7 @@ jobs:
       - run: pnpm --filter @nickwelsh/zero-for-laravel build && pnpm --filter @nickwelsh/zero-table build
       - run: cp examples/todos/.env.example examples/todos/.env
       - run: php examples/todos/artisan migrate --force --no-interaction
-      - run: pnpm --dir examples/todos zero:generate
+      - run: pnpm --dir examples/todos build
       - run: pnpm --dir examples/todos types:check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
