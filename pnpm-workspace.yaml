@@ -37,6 +37,7 @@ publicHoistPattern:
 # Upstream pins still include vulnerable transitive dependencies. Keep these
 # targeted fixes until the upstream dependency ranges adopt patched versions.
 overrides:
+  'ws@>=8.0.0 <8.23.0': 8.23.0
   '@hono/node-server@>=2.0.0 <2.1.7': 2.1.7
   '@rocicorp/zero>@opentelemetry/auto-instrumentations-node': 0.79.0
   '@opentelemetry/instrumentation-http@>=0.204.0 <0.222.0': 0.222.0
