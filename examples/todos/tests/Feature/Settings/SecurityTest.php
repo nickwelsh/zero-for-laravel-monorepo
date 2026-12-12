@@ -39,6 +39,20 @@ class SecurityTest extends TestCase
             );
     }
 
+    public function test_passkey_registration_options_do_not_request_hardware_attestation()
+    {
+        $this->skipUnlessFortifyHas(Features::passkeys());
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
+            ->getJson(route('passkey.registration-options'))
+            ->assertOk()
+            ->assertJsonPath('options.attestation', 'none')
+            ->assertJsonStructure(['options' => ['challenge', 'rp', 'user']]);
+    }
+
     public function test_security_page_requires_password_confirmation_when_enabled()
     {
         $this->skipUnlessFortifyHas(Features::twoFactorAuthentication());
