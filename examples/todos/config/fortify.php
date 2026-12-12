@@ -108,9 +108,9 @@ return [
     | Rate Limiting
     |--------------------------------------------------------------------------
     |
-    | By default, Fortify will throttle logins to five requests per minute for
-    | every email and IP address combination. However, if you would like to
-    | specify a custom rate limiter to call then you may specify it here.
+    | Fortify throttles logins to five requests per minute per resolved account
+    | and IP address, falling back to the submitted email for unknown accounts.
+    | Specify a named limiter here to customize that behavior.
     |
     */
 

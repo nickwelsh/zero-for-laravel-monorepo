@@ -76,11 +76,13 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_users_are_rate_limited()
+    public function test_login_is_rate_limited_by_resolved_account_and_ip()
     {
         $user = User::factory()->create();
 
-        RateLimiter::increment(md5('login'.implode('|', [$user->email, '127.0.0.1'])), amount: 5);
+        $accountKey = 'user:'.$user->getAuthIdentifier().'|127.0.0.1';
+
+        RateLimiter::increment(md5('login'.$accountKey), amount: 5);
 
         $response = $this->post(route('login.store'), [
             'email' => $user->email,
@@ -88,5 +90,6 @@ class AuthenticationTest extends TestCase
         ]);
 
         $response->assertTooManyRequests();
+        $this->assertGuest();
     }
 }
