@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 
-test('the lockfile keeps semver at the patched range-parsing baselines', () => {
+await test('the lockfile keeps semver at the patched range-parsing baselines', () => {
     const lock = readFileSync(new URL('../pnpm-lock.yaml', import.meta.url), 'utf8');
     const [packages = ''] = lock.split('\nsnapshots:');
     const versions = Array.from(
