@@ -53,6 +53,23 @@ await test('the docs lockfile keeps every Node adapter at the patched baseline',
     }
 });
 
+await test('the docs lockfile keeps Hono at a patched baseline', () => {
+    const lock = parse(readFileSync(new URL('../pnpm-lock.yaml', import.meta.url), 'utf8'));
+    const versions = Object.keys(lock.packages).filter((name) => name.startsWith('hono@'));
+    assert.ok(versions.length > 0, 'expected Hono in the lockfile');
+    for (const name of versions) {
+        const version = name.slice('hono@'.length);
+        assert.match(version, /^\d+\.\d+\.\d+$/);
+        const [major, minor, patch] = version.split('.').map(Number);
+        assert.ok(
+            major > 5 ||
+                (major === 5 && (minor > 0 || patch >= 5)) ||
+                (major === 4 && (minor > 13 || (minor === 13 && patch >= 28))),
+            name,
+        );
+    }
+});
+
 await test('the docs Node adapter rejects raw backslashes instead of rewriting protected paths', async (t) => {
     const app = new Hono();
     app.get('/admin/secret', (c) => c.text('protected fixture'));
