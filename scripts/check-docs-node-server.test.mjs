@@ -84,3 +84,24 @@ await test('allowPercentInPath cannot decode around static-path middleware', asy
         assert.notEqual(response.body, 'protected fixture', path);
     }
 });
+
+await test('the lockfile keeps minimatch and its nonrecursive matcher patched', () => {
+    const lock = parse(readFileSync(new URL('../pnpm-lock.yaml', import.meta.url), 'utf8'));
+    for (const [prefix, minimum] of [
+        ['minimatch@', [11, 0, 31]],
+        ['@isaacs/nonrecursive-glob-match@', [1, 1, 11]],
+    ]) {
+        const versions = Object.keys(lock.packages).filter((name) => name.startsWith(prefix));
+        assert.ok(versions.length > 0, prefix);
+        for (const name of versions) {
+            const version = name.slice(prefix.length);
+            assert.match(version, /^\d+\.\d+\.\d+$/);
+            const [major, minor, patch] = version.split('.').map(Number);
+            assert.ok(
+                major > minimum[0] ||
+                    (major === minimum[0] && (minor > minimum[1] || (minor === minimum[1] && patch >= minimum[2]))),
+                name,
+            );
+        }
+    }
+});
