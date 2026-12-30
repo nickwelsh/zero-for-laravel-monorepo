@@ -84,3 +84,18 @@ await test('allowPercentInPath cannot decode around static-path middleware', asy
         assert.notEqual(response.body, 'protected fixture', path);
     }
 });
+
+await test('the workspace locks the patched Vite+ CLI and matching native packages', () => {
+    const lock = parse(readFileSync(new URL('../pnpm-lock.yaml', import.meta.url), 'utf8'));
+    const packages = Object.keys(lock.packages);
+    const cli = packages.filter((name) => name.startsWith('vite-plus@'));
+    assert.equal(cli.length, 1);
+    const version = cli[0].slice('vite-plus@'.length);
+    assert.match(version, /^\d+\.\d+\.\d+$/);
+    const [major, minor] = version.split('.').map(Number);
+    assert.ok(major > 1 || (major === 1 && minor >= 12), version);
+    const native = packages.filter((name) => /^@voidzero-dev\/vite-plus-(?:darwin|linux|win32)/.test(name));
+    assert.ok(native.length > 0);
+    assert.ok(native.every((name) => name.endsWith(`@${version}`)));
+    assert.equal(packages.filter((name) => name.startsWith('@voidzero-dev/vite-plus-core@')).length, 1);
+});
