@@ -53,6 +53,18 @@ await test('the docs lockfile keeps every Node adapter at the patched baseline',
     }
 });
 
+await test('the lockfile keeps glob at the patched baseline', () => {
+    const lock = parse(readFileSync(new URL('../pnpm-lock.yaml', import.meta.url), 'utf8'));
+    const versions = Object.keys(lock.packages).filter((name) => name.startsWith('glob@'));
+    assert.ok(versions.length > 0, 'expected the transitive glob dependency in the lockfile');
+    for (const name of versions) {
+        const version = name.slice('glob@'.length);
+        assert.match(version, /^\d+\.\d+\.\d+$/);
+        const [major, minor, patch] = version.split('.').map(Number);
+        assert.ok(major > 15 || (major === 15 && (minor > 0 || patch >= 14)), name);
+    }
+});
+
 await test('the docs Node adapter rejects raw backslashes instead of rewriting protected paths', async (t) => {
     const app = new Hono();
     app.get('/admin/secret', (c) => c.text('protected fixture'));
